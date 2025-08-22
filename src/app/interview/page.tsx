@@ -14,8 +14,12 @@ export default function InterviewPage() {
 
   const getNewQuestion = React.useCallback(() => {
     const questions = interviewQuestions[selectedRole];
-    const randomIndex = Math.floor(Math.random() * questions.length);
-    setCurrentQuestion(questions[randomIndex]);
+    if (questions && questions.length > 0) {
+      const randomIndex = Math.floor(Math.random() * questions.length);
+      setCurrentQuestion(questions[randomIndex]);
+    } else {
+      setCurrentQuestion("No questions available for this role yet.");
+    }
   }, [selectedRole]);
 
   React.useEffect(() => {
@@ -45,6 +49,11 @@ export default function InterviewPage() {
             <SelectItem value="software-engineer">Software Engineer</SelectItem>
             <SelectItem value="data-analyst">Data Analyst</SelectItem>
             <SelectItem value="product-manager">Product Manager</SelectItem>
+            <SelectItem value="cloud-engineer">Cloud Engineer</SelectItem>
+            <SelectItem value="devops-engineer">DevOps Engineer</SelectItem>
+            <SelectItem value="kubernetes-platform-engineer">Kubernetes Platform Engineer</SelectItem>
+            <SelectItem value="full-stack-developer">Full Stack Developer</SelectItem>
+            <SelectItem value="python-developer">Python Developer</SelectItem>
           </SelectContent>
         </Select>
       </div>

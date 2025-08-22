@@ -55,6 +55,41 @@ export const interviewQuestions = {
     "Describe a time you had to make a decision with incomplete data.",
     "How do you handle conflict with engineering or design teams?",
   ],
+  "cloud-engineer": [
+    "What is the difference between IaaS, PaaS, and SaaS?",
+    "Explain the concept of autoscaling in the cloud.",
+    "What is a VPC and why is it important?",
+    "How do you manage security in the cloud?",
+    "Describe your experience with a specific cloud provider (AWS, GCP, Azure).",
+  ],
+  "devops-engineer": [
+    "What is Infrastructure as Code (IaC)?",
+    "Explain the CI/CD pipeline.",
+    "What are the benefits of using containerization technologies like Docker?",
+    "How do you monitor applications and infrastructure?",
+    "What is your experience with configuration management tools like Ansible or Puppet?",
+  ],
+  "kubernetes-platform-engineer": [
+    "What are the main components of a Kubernetes cluster?",
+    "Explain the difference between a Deployment and a StatefulSet.",
+    "How does networking work in Kubernetes?",
+    "What are Helm charts and why are they used?",
+    "How would you troubleshoot a crashing pod?",
+  ],
+  "full-stack-developer": [
+    "Explain the difference between client-side and server-side rendering.",
+    "What are some common security vulnerabilities in web applications?",
+    "Describe your experience with both relational and NoSQL databases.",
+    "How do you handle state management in a large front-end application?",
+    "What is the role of a message queue in a system architecture?",
+  ],
+  "python-developer": [
+    "What are decorators in Python and how are they used?",
+    "Explain the Global Interpreter Lock (GIL) in Python.",
+    "What is the difference between a list and a tuple?",
+    "How does memory management work in Python?",
+    "Describe a time you used list comprehensions to simplify your code.",
+  ],
 };
 
 export const mockTestQuestions = [
