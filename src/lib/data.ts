@@ -3,54 +3,302 @@ export const codingChallenges = {
     {
       title: "Two Sum",
       description: "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.",
+      solution: `
+function twoSum(nums, target) {
+  const map = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+    map.set(nums[i], i);
+  }
+}
+      `,
     },
     {
       title: "Reverse a String",
       description: "Write a function that reverses a string. The input string is given as an array of characters.",
+      solution: `
+function reverseString(s) {
+  let left = 0;
+  let right = s.length - 1;
+  while (left < right) {
+    const temp = s[left];
+    s[left] = s[right];
+    s[right] = temp;
+    left++;
+    right--;
+  }
+  return s;
+}
+      `,
     },
     {
       title: "Fizz Buzz",
-      description: "Given an integer `n`, return a string array `answer` (1-indexed) where `answer[i]` is 'FizzBuzz' if `i` is divisible by 3 and 5, 'Fizz' if `i` is divisible by 3, 'Buzz' if `i` is divisible by 5, and `i` (as a string) if none of the above conditions are true."
+      description: "Given an integer `n`, return a string array `answer` (1-indexed) where `answer[i]` is 'FizzBuzz' if `i` is divisible by 3 and 5, 'Fizz' if `i` is divisible by 3, 'Buzz' if `i` is divisible by 5, and `i` (as a string) if none of the above conditions are true.",
+      solution: `
+function fizzBuzz(n) {
+  const answer = [];
+  for (let i = 1; i <= n; i++) {
+    let str = "";
+    if (i % 3 === 0) {
+      str += "Fizz";
+    }
+    if (i % 5 === 0) {
+      str += "Buzz";
+    }
+    if (str === "") {
+      str = i.toString();
+    }
+    answer.push(str);
+  }
+  return answer;
+}
+      `,
     },
     {
       title: "Palindrome Number",
-      description: "Given an integer `x`, return `true` if `x` is a palindrome, and `false` otherwise."
+      description: "Given an integer `x`, return `true` if `x` is a palindrome, and `false` otherwise.",
+      solution: `
+function isPalindrome(x) {
+  if (x < 0) {
+    return false;
+  }
+  return x === parseInt(x.toString().split('').reverse().join(''));
+}
+      `,
     }
   ],
   medium: [
     {
       title: "Longest Substring Without Repeating Characters",
       description: "Given a string `s`, find the length of the longest substring without repeating characters.",
+      solution: `
+function lengthOfLongestSubstring(s) {
+  let maxLength = 0;
+  let start = 0;
+  const charMap = {};
+
+  for (let i = 0; i < s.length; i++) {
+    const char = s[i];
+    if (charMap[char] >= start) {
+      start = charMap[char] + 1;
+    }
+    charMap[char] = i;
+    maxLength = Math.max(maxLength, i - start + 1);
+  }
+
+  return maxLength;
+}
+      `,
     },
     {
       title: "Validate Binary Search Tree",
       description: "Given the `root` of a binary tree, determine if it is a valid binary search tree (BST).",
+      solution: `
+function isValidBST(root, min = null, max = null) {
+  if (!root) {
+    return true;
+  }
+  if ((min !== null && root.val <= min) || (max !== null && root.val >= max)) {
+    return false;
+  }
+  return isValidBST(root.left, min, root.val) && isValidBST(root.right, root.val, max);
+}
+      `,
     },
     {
       title: "3Sum",
-      description: "Given an integer array `nums`, return all the triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, and `j != k`, and `nums[i] + nums[j] + nums[k] == 0`."
+      description: "Given an integer array `nums`, return all the triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, and `j != k`, and `nums[i] + nums[j] + nums[k] == 0`.",
+      solution: `
+function threeSum(nums) {
+  nums.sort((a, b) => a - b);
+  const result = [];
+
+  for (let i = 0; i < nums.length - 2; i++) {
+    if (i > 0 && nums[i] === nums[i - 1]) {
+      continue;
+    }
+
+    let left = i + 1;
+    let right = nums.length - 1;
+    const target = -nums[i];
+
+    while (left < right) {
+      const sum = nums[left] + nums[right];
+      if (sum === target) {
+        result.push([nums[i], nums[left], nums[right]]);
+        while (left < right && nums[left] === nums[left + 1]) left++;
+        while (left < right && nums[right] === nums[right - 1]) right--;
+        left++;
+        right--;
+      } else if (sum < target) {
+        left++;
+      } else {
+        right--;
+      }
+    }
+  }
+  return result;
+}
+      `,
     },
     {
       title: "Coin Change",
-      description: "You are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money. Return the fewest number of coins that you need to make up that amount."
+      description: "You are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money. Return the fewest number of coins that you need to make up that amount.",
+      solution: `
+function coinChange(coins, amount) {
+  const dp = new Array(amount + 1).fill(Infinity);
+  dp[0] = 0;
+
+  for (const coin of coins) {
+    for (let i = coin; i <= amount; i++) {
+      dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+    }
+  }
+
+  return dp[amount] === Infinity ? -1 : dp[amount];
+}
+      `,
     }
   ],
   hard: [
     {
       title: "Median of Two Sorted Arrays",
       description: "Given two sorted arrays `nums1` and `nums2` of size `m` and `n` respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).",
+      solution: `
+function findMedianSortedArrays(nums1, nums2) {
+  const merged = [];
+  let i = 0, j = 0;
+  while (i < nums1.length && j < nums2.length) {
+    if (nums1[i] < nums2[j]) {
+      merged.push(nums1[i++]);
+    } else {
+      merged.push(nums2[j++]);
+    }
+  }
+  while (i < nums1.length) merged.push(nums1[i++]);
+  while (j < nums2.length) merged.push(nums2[j++]);
+
+  const mid = Math.floor(merged.length / 2);
+  if (merged.length % 2 === 0) {
+    return (merged[mid - 1] + merged[mid]) / 2;
+  } else {
+    return merged[mid];
+  }
+}
+      `,
     },
     {
       title: "Trapping Rain Water",
       description: "Given `n` non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.",
+      solution: `
+function trap(height) {
+  let left = 0, right = height.length - 1;
+  let leftMax = 0, rightMax = 0;
+  let water = 0;
+
+  while (left < right) {
+    if (height[left] < height[right]) {
+      if (height[left] >= leftMax) {
+        leftMax = height[left];
+      } else {
+        water += leftMax - height[left];
+      }
+      left++;
+    } else {
+      if (height[right] >= rightMax) {
+        rightMax = height[right];
+      } else {
+        water += rightMax - height[right];
+      }
+      right--;
+    }
+  }
+  return water;
+}
+      `,
     },
     {
       title: "Word Ladder",
-      description: "A transformation sequence from word `beginWord` to `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that every adjacent pair of words differs by a single letter."
+      description: "A transformation sequence from word `beginWord` to `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that every adjacent pair of words differs by a single letter.",
+      solution: `
+function ladderLength(beginWord, endWord, wordList) {
+  const wordSet = new Set(wordList);
+  if (!wordSet.has(endWord)) {
+    return 0;
+  }
+
+  let queue = [beginWord];
+  let level = 1;
+
+  while (queue.length > 0) {
+    const size = queue.length;
+    for (let i = 0; i < size; i++) {
+      const word = queue.shift();
+      if (word === endWord) {
+        return level;
+      }
+      for (let j = 0; j < word.length; j++) {
+        for (let k = 97; k <= 122; k++) { // a-z
+          const newWord = word.slice(0, j) + String.fromCharCode(k) + word.slice(j + 1);
+          if (wordSet.has(newWord)) {
+            queue.push(newWord);
+            wordSet.delete(newWord);
+          }
+        }
+      }
+    }
+    level++;
+  }
+
+  return 0;
+}
+      `,
     },
     {
       title: "N-Queens",
-      description: "The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle."
+      description: "The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle.",
+      solution: `
+function solveNQueens(n) {
+  const result = [];
+  const board = Array(n).fill(0).map(() => Array(n).fill('.'));
+
+  function isSafe(row, col) {
+    // Check column
+    for (let i = 0; i < row; i++) {
+      if (board[i][col] === 'Q') return false;
+    }
+    // Check upper-left diagonal
+    for (let i = row - 1, j = col - 1; i >= 0 && j >= 0; i--, j--) {
+      if (board[i][j] === 'Q') return false;
+    }
+    // Check upper-right diagonal
+    for (let i = row - 1, j = col + 1; i >= 0 && j < n; i--, j++) {
+      if (board[i][j] === 'Q') return false;
+    }
+    return true;
+  }
+
+  function backtrack(row) {
+    if (row === n) {
+      result.push(board.map(row => row.join('')));
+      return;
+    }
+    for (let col = 0; col < n; col++) {
+      if (isSafe(row, col)) {
+        board[row][col] = 'Q';
+        backtrack(row + 1);
+        board[row][col] = '.';
+      }
+    }
+  }
+
+  backtrack(0);
+  return result;
+}
+      `,
     }
   ],
 };

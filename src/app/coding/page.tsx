@@ -1,12 +1,34 @@
+"use client";
+
+import * as React from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { codingChallenges } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+
+function Solution({ solution }: { solution: string }) {
+  const [showSolution, setShowSolution] = React.useState(false);
+
+  return (
+    <div className="space-y-4">
+      <Button variant="secondary" onClick={() => setShowSolution(!showSolution)}>
+        {showSolution ? "Hide Solution" : "View Solution"}
+      </Button>
+      {showSolution && (
+        <pre className="bg-muted p-4 rounded-md overflow-x-auto">
+          <code className="text-sm font-code">{solution}</code>
+        </pre>
+      )}
+    </div>
+  );
+}
+
 
 export default function CodingPage() {
   return (
@@ -30,7 +52,10 @@ export default function CodingPage() {
                 {codingChallenges.easy.map((challenge, index) => (
                   <AccordionItem value={`item-${index}`} key={index}>
                     <AccordionTrigger>{challenge.title}</AccordionTrigger>
-                    <AccordionContent>{challenge.description}</AccordionContent>
+                    <AccordionContent>
+                      <p className="mb-4">{challenge.description}</p>
+                      <Solution solution={challenge.solution} />
+                    </AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
@@ -40,7 +65,10 @@ export default function CodingPage() {
                 {codingChallenges.medium.map((challenge, index) => (
                   <AccordionItem value={`item-${index}`} key={index}>
                     <AccordionTrigger>{challenge.title}</AccordionTrigger>
-                    <AccordionContent>{challenge.description}</AccordionContent>
+                    <AccordionContent>
+                      <p className="mb-4">{challenge.description}</p>
+                      <Solution solution={challenge.solution} />
+                    </AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
@@ -50,7 +78,10 @@ export default function CodingPage() {
                 {codingChallenges.hard.map((challenge, index) => (
                   <AccordionItem value={`item-${index}`} key={index}>
                     <AccordionTrigger>{challenge.title}</AccordionTrigger>
-                    <AccordionContent>{challenge.description}</AccordionContent>
+                    <AccordionContent>
+                      <p className="mb-4">{challenge.description}</p>
+                      <Solution solution={challenge.solution} />
+                    </AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
