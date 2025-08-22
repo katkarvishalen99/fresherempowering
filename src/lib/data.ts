@@ -1,0 +1,96 @@
+export const codingChallenges = {
+  easy: [
+    {
+      title: "Two Sum",
+      description: "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.",
+    },
+    {
+      title: "Reverse a String",
+      description: "Write a function that reverses a string. The input string is given as an array of characters.",
+    },
+  ],
+  medium: [
+    {
+      title: "Longest Substring Without Repeating Characters",
+      description: "Given a string `s`, find the length of the longest substring without repeating characters.",
+    },
+    {
+      title: "Validate Binary Search Tree",
+      description: "Given the `root` of a binary tree, determine if it is a valid binary search tree (BST).",
+    },
+  ],
+  hard: [
+    {
+      title: "Median of Two Sorted Arrays",
+      description: "Given two sorted arrays `nums1` and `nums2` of size `m` and `n` respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).",
+    },
+    {
+      title: "Trapping Rain Water",
+      description: "Given `n` non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.",
+    },
+  ],
+};
+
+export const interviewQuestions = {
+  "software-engineer": [
+    "Explain the difference between a process and a thread.",
+    "What are the four main principles of Object-Oriented Programming (OOP)?",
+    "Describe the different types of SQL joins.",
+    "What is REST, and what are its principles?",
+    "How does a hash map work?",
+    "What is the time complexity of a binary search?",
+    "Explain the concept of 'technical debt'.",
+  ],
+  "data-analyst": [
+    "What is the difference between supervised and unsupervised learning?",
+    "Explain p-value and its significance.",
+    "What is data cleaning and why is it important?",
+    "Describe a time you had to explain a complex data finding to a non-technical audience.",
+    "What are your favorite data visualization tools and why?",
+  ],
+  "product-manager": [
+    "How would you design a new feature for our product?",
+    "What is your approach to prioritizing tasks?",
+    "How do you measure the success of a product?",
+    "Describe a time you had to make a decision with incomplete data.",
+    "How do you handle conflict with engineering or design teams?",
+  ],
+};
+
+export const mockTestQuestions = [
+  {
+    category: "Math",
+    question: "If a car travels at 60 km/h, how far will it travel in 2.5 hours?",
+    options: ["120 km", "150 km", "180 km", "200 km"],
+    answer: "150 km",
+    explanation: "Distance = Speed × Time. So, 60 km/h × 2.5 h = 150 km.",
+  },
+  {
+    category: "English",
+    question: "Choose the synonym for 'ubiquitous'.",
+    options: ["Rare", "Scarce", "Everywhere", "Hidden"],
+    answer: "Everywhere",
+    explanation: "'Ubiquitous' means present, appearing, or found everywhere.",
+  },
+  {
+    category: "Logical Reasoning",
+    question: "Which number should come next in the series: 2, 6, 12, 20, 30, ...?",
+    options: ["36", "40", "42", "48"],
+    answer: "42",
+    explanation: "The pattern is n(n+1). 1*2=2, 2*3=6, 3*4=12, 4*5=20, 5*6=30, 6*7=42.",
+  },
+  {
+    category: "Math",
+    question: "What is 15% of 300?",
+    options: ["30", "45", "50", "60"],
+    answer: "45",
+    explanation: "15% of 300 is (15/100) * 300 = 45.",
+  },
+    {
+    category: "English",
+    question: "Identify the correct spelling.",
+    options: ["Acomodate", "Accommodate", "Acommodate", "Accomodate"],
+    answer: "Accommodate",
+    explanation: "The correct spelling is 'Accommodate', with double 'c' and double 'm'.",
+  },
+];
