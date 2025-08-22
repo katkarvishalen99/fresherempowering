@@ -1,27 +1,37 @@
 "use client";
 
 import * as React from "react";
-import { mockTestQuestions } from "@/lib/data";
+import { mockTests } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowLeft } from "lucide-react";
 
 type UserAnswers = { [key: number]: string };
+type Test = {
+  name: string;
+  questions: any[];
+}
 
 const TEST_DURATION_PER_QUESTION = 30; // 30 seconds per question
 
 export default function MockTestPage() {
-  const [testState, setTestState] = React.useState<"not-started" | "in-progress" | "finished">("not-started");
+  const [selectedTest, setSelectedTest] = React.useState<Test | null>(null);
+  const [testState, setTestState] = React.useState<"selection" | "not-started" | "in-progress" | "finished">("selection");
   const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
   const [userAnswers, setUserAnswers] = React.useState<UserAnswers>({});
   const [timeLeft, setTimeLeft] = React.useState(0);
   const [score, setScore] = React.useState(0);
-  const totalDuration = React.useMemo(() => mockTestQuestions.length * TEST_DURATION_PER_QUESTION, []);
-
+  
+  const totalDuration = React.useMemo(() => {
+    if (!selectedTest) return 0;
+    return selectedTest.questions.length * TEST_DURATION_PER_QUESTION;
+  }, [selectedTest]);
+  
+  const mockTestQuestions = selectedTest?.questions || [];
 
   React.useEffect(() => {
     if (testState !== "in-progress") return;
@@ -39,7 +49,13 @@ export default function MockTestPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testState, timeLeft]);
 
+  const selectTest = (test: Test) => {
+    setSelectedTest(test);
+    setTestState("not-started");
+  };
+
   const startTest = () => {
+    if (!selectedTest) return;
     setTestState("in-progress");
     setTimeLeft(totalDuration);
     setUserAnswers({});
@@ -68,20 +84,54 @@ export default function MockTestPage() {
     return `${minutes}:${remainingSeconds < 10 ? "0" : ""}${remainingSeconds}`;
   };
 
-  if (testState === "not-started") {
+  const goBackToSelection = () => {
+    setSelectedTest(null);
+    setTestState("selection");
+  }
+
+  if (testState === "selection") {
+    return (
+      <div className="flex flex-col gap-8">
+        <div>
+            <h1 className="text-3xl font-bold tracking-tight">Mock Aptitude Tests</h1>
+            <p className="text-muted-foreground">Select a test to begin.</p>
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {mockTests.map((test, index) => (
+            <Card key={index} className="flex flex-col">
+              <CardHeader>
+                <CardTitle>{test.name}</CardTitle>
+                <CardDescription>{test.questions.length} Questions</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow"></CardContent>
+              <CardFooter>
+                <Button className="w-full" onClick={() => selectTest(test)}>Start Test</Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (testState === "not-started" && selectedTest) {
     return (
       <div className="flex flex-col items-center justify-center h-full">
         <Card className="w-full max-w-lg">
           <CardHeader>
-            <CardTitle className="text-2xl text-center">Mock Aptitude Test</CardTitle>
+            <CardTitle className="text-2xl text-center">{selectedTest.name}</CardTitle>
             <CardDescription className="text-center">
               This is a timed test covering Math, English, and Logical Reasoning.
               <br/>
-              You will have {Math.floor(totalDuration / 60)} minutes to complete {mockTestQuestions.length} questions.
+              You will have {Math.floor(totalDuration / 60)} minutes to complete {selectedTest.questions.length} questions.
             </CardDescription>
           </CardHeader>
-          <CardFooter>
+          <CardFooter className="flex flex-col gap-4">
             <Button className="w-full" onClick={startTest}>Start Test</Button>
+            <Button variant="outline" className="w-full" onClick={goBackToSelection}>
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to Test Selection
+            </Button>
           </CardFooter>
         </Card>
       </div>
@@ -92,7 +142,7 @@ export default function MockTestPage() {
     return (
         <div className="flex flex-col gap-8">
             <div>
-                <h1 className="text-3xl font-bold tracking-tight">Test Results</h1>
+                <h1 className="text-3xl font-bold tracking-tight">Test Results for {selectedTest?.name}</h1>
                 <p className="text-muted-foreground">You scored {score} out of {mockTestQuestions.length}.</p>
             </div>
             <Card>
@@ -122,8 +172,9 @@ export default function MockTestPage() {
                         })}
                     </Accordion>
                 </CardContent>
-                <CardFooter>
+                <CardFooter className="flex flex-col sm:flex-row gap-4">
                   <Button onClick={startTest}>Take Test Again</Button>
+                  <Button variant="outline" onClick={goBackToSelection}>Back to Test Selection</Button>
                 </CardFooter>
             </Card>
         </div>
@@ -131,6 +182,7 @@ export default function MockTestPage() {
   }
 
   const currentQuestion = mockTestQuestions[currentQuestionIndex];
+  if (!currentQuestion) return null;
 
   return (
     <div className="flex flex-col gap-6">
