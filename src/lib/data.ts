@@ -1,3 +1,4 @@
+
 export const codingChallenges = {
   easy: [
     {
@@ -403,6 +404,27 @@ export const mockTests = [
         answer: "Accommodate",
         explanation: "The correct spelling is 'Accommodate', with double 'c' and double 'm'.",
       },
+      {
+        category: "Logical Reasoning",
+        question: "In a certain code, 'FASHION' is coded as 'FOIHSAN'. How is 'PROBLEM' coded in that code?",
+        options: ["PELBORM", "PRBOELM", "PELBROM", "RPBOELM"],
+        answer: "PELBORM",
+        explanation: "The first and last letters of the word remain in their places. The remaining letters are reversed. So, P and M stay, and ROLEB becomes BELOR.",
+      },
+      {
+        category: "Aptitude",
+        question: "A man can row at 5 km/hr in still water. If the velocity of the current is 1 km/hr and it takes him 1 hour to row to a place and come back, how far is the place?",
+        options: ["2.4 km", "2.5 km", "3 km", "3.2 km"],
+        answer: "2.4 km",
+        explanation: "Let the distance be x km. Speed downstream = (5+1) = 6 km/hr. Speed upstream = (5-1) = 4 km/hr. (x/6) + (x/4) = 1 => (2x+3x)/12 = 1 => 5x = 12 => x = 2.4 km.",
+      },
+      {
+        category: "English",
+        question: "An instrument for measuring the force of the wind is called?",
+        options: ["Manometer", "Anemometer", "Micrometer", "Barometer"],
+        answer: "Anemometer",
+        explanation: "An anemometer is a device used for measuring wind speed and direction.",
+      }
     ]
   },
   {
@@ -443,6 +465,27 @@ export const mockTests = [
         answer: "5",
         explanation: "Cost Price of 6 toffees = Re. 1. Selling Price of 6 toffees = 120% of Re. 1 = Re. 1.20. For Re. 1.20, toffees sold = 6. For Re. 1, toffees sold = (6/1.20) * 1 = 5.",
       },
+      {
+        category: "English",
+        question: "The phrase 'a stone's throw away' means:",
+        options: ["Very far", "A short distance", "A place where stones are found", "A difficult place to reach"],
+        answer: "A short distance",
+        explanation: "The idiom 'a stone's throw away' means a very short distance.",
+      },
+      {
+        category: "Logical Reasoning",
+        question: "Find the odd one out: 3, 5, 11, 14, 17, 21.",
+        options: ["14", "17", "21", "11"],
+        answer: "14",
+        explanation: "All the other numbers are odd numbers, except 14.",
+      },
+      {
+        category: "Aptitude",
+        question: "The sum of the present ages of a father and his son is 60 years. Six years ago, father's age was five times the age of the son. After 6 years, son's age will be:",
+        options: ["12 years", "14 years", "18 years", "20 years"],
+        answer: "20 years",
+        explanation: "Let the present ages of son and father be x and (60-x) years respectively. Six years ago, (60-x)-6 = 5(x-6) => 54-x = 5x-30 => 6x = 84 => x=14. Son's present age is 14 years. After 6 years, son's age will be (14+6) = 20 years.",
+      }
     ]
   },
   {
@@ -483,6 +526,27 @@ export const mockTests = [
         answer: "Either I or II follows",
         explanation: "This is a case of uncertainty. There is no direct connection between pens and erasers. One of the possibilities (Some pens are erasers or No pen is an eraser) must be true.",
       },
+      {
+        category: "Aptitude",
+        question: "What least number must be added to 1056, so that the sum is completely divisible by 23?",
+        options: ["2", "3", "18", "21"],
+        answer: "2",
+        explanation: "On dividing 1056 by 23, we get remainder 21. Number to be added = (23 - 21) = 2.",
+      },
+      {
+        category: "English",
+        question: "I prefer tea ____ coffee.",
+        options: ["than", "over", "to", "from"],
+        answer: "to",
+        explanation: "The verb 'prefer' is followed by the preposition 'to'.",
+      },
+      {
+        category: "Logical Reasoning",
+        question: "Look at this series: 22, 21, 23, 22, 24, 23, ... What number should come next?",
+        options: ["22", "24", "25", "26"],
+        answer: "25",
+        explanation: "This is an alternating subtraction and addition series. First, 1 is subtracted, then 2 is added. So, 23 + 2 = 25.",
+      }
     ]
   },
   {
@@ -518,8 +582,8 @@ export const mockTests = [
             category: "Aptitude",
             question: "The price of a shirt is decreased by 25% and then increased by 20%. What is the final price of the shirt if the original price was $100?",
             options: ["$90", "$95", "$100", "$105"],
-            answer: "$95",
-            explanation: "After 25% decrease: $100 * (1 - 0.25) = $75. Then, 20% increase: $75 * (1 + 0.20) = $90. Whoops, the correct answer should be $90. Let me re-calculate. After 25% decrease, the price is $75. After a 20% increase, the price is $75 * 1.20 = $90. Let me check the options. Ah, I see I made a mistake in the options provided in my thought process. The calculation is $100 * 0.75 * 1.20 = $90. I will select the correct option.",
+            answer: "$90",
+            explanation: "After 25% decrease: $100 * (1 - 0.25) = $75. Then, 20% increase: $75 * (1 + 0.20) = $90.",
         },
         {
             category: "English",
@@ -527,6 +591,27 @@ export const mockTests = [
             options: ["strong", "moral", "high", "all of the above"],
             answer: "all of the above",
             explanation: "All the options fit grammatically and semantically, indicating a person with high ethical standards.",
+        },
+        {
+            category: "Logical Reasoning",
+            question: "A clock is started at noon. By 10 minutes past 5, the hour hand has turned through:",
+            options: ["145°", "150°", "155°", "160°"],
+            answer: "155°",
+            explanation: "Angle traced by hour hand in 12 hrs = 360°. Angle traced in 5 hrs 10 min (31/6 hrs) = (360/12) * (31/6) = 155°.",
+        },
+        {
+            category: "Aptitude",
+            question: "A can do a piece of work in 7 days of 9 hours each and B can do it in 6 days of 7 hours each. How long will they take to do it, working together 8 2/5 hours a day?",
+            options: ["2 days", "3 days", "4 days", "5 days"],
+            answer: "3 days",
+            explanation: "A can complete the work in (7*9) = 63 hours. B can complete the work in (6*7) = 42 hours. A's 1 hour's work = 1/63, B's 1 hour's work = 1/42. (A+B)'s 1 hour's work = (1/63 + 1/42) = 5/126. Both will finish the work in 126/5 hours. Number of days = (126/5) / (42/5) = 3 days.",
+        },
+        {
+            category: "English",
+            question: "The little girl ______ her dog for a walk.",
+            options: ["take", "takes", "took", "taked"],
+            answer: "took",
+            explanation: "The simple past tense 'took' is appropriate here to describe a completed action.",
         }
     ]
   },
@@ -567,6 +652,27 @@ export const mockTests = [
               options: ["12", "16", "24", "48"],
               answer: "48",
               explanation: "Let the numbers be 3x and 4x. Their HCF is x, so x=4. The numbers are 12 and 16. LCM(12, 16) = 48.",
+          },
+          {
+              category: "English",
+              question: "A person who can speak many languages is known as a ________.",
+              options: ["Linguist", "Polyglot", "Bilingual", "Monolingual"],
+              answer: "Polyglot",
+              explanation: "A polyglot is a person who knows and is able to use several languages.",
+          },
+          {
+              category: "Logical Reasoning",
+              question: "If PALE is coded as 2134, EARTH is coded as 41590, how is PEARL coded in that language?",
+              options: ["24153", "25413", "25430", "29530"],
+              answer: "24153",
+              explanation: "The letters are coded as: P=2, A=1, L=3, E=4, R=5, T=9, H=0. So PEARL is coded as 24153.",
+          },
+          {
+              category: "Aptitude",
+              question: "In an election between two candidates, one got 55% of the total valid votes, 20% of the votes were invalid. If the total number of votes was 7500, the number of valid votes that the other candidate got, was:",
+              options: ["2500", "2700", "2900", "3100"],
+              answer: "2700",
+              explanation: "Total votes = 7500. Invalid votes = 20% of 7500 = 1500. Valid votes = 7500 - 1500 = 6000. First candidate got 55% of valid votes. Other candidate got (100-55)% = 45% of valid votes. 45% of 6000 = 2700.",
           }
       ]
   }
