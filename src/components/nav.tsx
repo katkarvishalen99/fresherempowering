@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Code2, MessageSquare, FileText, ClipboardCheck } from "lucide-react"
+import { LayoutDashboard, Code2, MessageSquare, FileText, ClipboardCheck, Lightbulb } from "lucide-react"
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
@@ -10,6 +10,7 @@ const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/coding", label: "Coding", icon: Code2 },
   { href: "/interview", label: "Interview Qs", icon: MessageSquare },
+  { href: "/interview-tips", label: "Interview Tips", icon: Lightbulb },
   { href: "/resume", label: "Resume Builder", icon: FileText },
   { href: "/mock-test", label: "Mock Tests", icon: ClipboardCheck },
 ]

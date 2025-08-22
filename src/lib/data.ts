@@ -153,3 +153,36 @@ export const mockTestQuestions = [
     explanation: "The correct spelling is 'Accommodate', with double 'c' and double 'm'.",
   },
 ];
+
+export const interviewTips = [
+  {
+    company: "Google",
+    tips: [
+      "Understand Big O notation thoroughly. Google interviews focus heavily on algorithms and data structures.",
+      "Be prepared for questions about system design, even for junior roles. Think about scalability, reliability, and trade-offs.",
+      "Practice coding on a whiteboard or in a Google Doc. They want to see your thought process.",
+      "Know your resume inside out. Be ready to discuss any project or experience in detail.",
+      "Prepare for behavioral questions using the STAR method (Situation, Task, Action, Result)."
+    ],
+  },
+  {
+    company: "Microsoft",
+    tips: [
+      "Microsoft interviews often involve coding problems that are slightly more practical than Google's.",
+      "System design questions are common. Focus on designing large-scale, distributed systems.",
+      "They value collaboration and a 'growth mindset'. Be prepared to talk about how you learn and work with others.",
+      "Familiarize yourself with Microsoft's products and technologies, like Azure and Office 365.",
+      "Ask thoughtful questions at the end of the interview. It shows your interest in the company and the role.",
+    ],
+  },
+  {
+    company: "Amazon (AWS)",
+    tips: [
+      "Deeply understand Amazon's 16 Leadership Principles. Many behavioral questions will be based on them.",
+      "Be ready for a mix of coding, system design, and behavioral questions.",
+      "For system design, focus on scalability and cost-effectiveness, key principles for AWS.",
+      "Practice solving problems under pressure. The interview pace can be fast.",
+      "If you're interviewing for an AWS role, be prepared for in-depth questions about cloud services and architecture.",
+    ],
+  },
+];
