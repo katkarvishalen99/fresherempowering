@@ -8,6 +8,14 @@ export const codingChallenges = {
       title: "Reverse a String",
       description: "Write a function that reverses a string. The input string is given as an array of characters.",
     },
+    {
+      title: "Fizz Buzz",
+      description: "Given an integer `n`, return a string array `answer` (1-indexed) where `answer[i]` is 'FizzBuzz' if `i` is divisible by 3 and 5, 'Fizz' if `i` is divisible by 3, 'Buzz' if `i` is divisible by 5, and `i` (as a string) if none of the above conditions are true."
+    },
+    {
+      title: "Palindrome Number",
+      description: "Given an integer `x`, return `true` if `x` is a palindrome, and `false` otherwise."
+    }
   ],
   medium: [
     {
@@ -18,6 +26,14 @@ export const codingChallenges = {
       title: "Validate Binary Search Tree",
       description: "Given the `root` of a binary tree, determine if it is a valid binary search tree (BST).",
     },
+    {
+      title: "3Sum",
+      description: "Given an integer array `nums`, return all the triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, and `j != k`, and `nums[i] + nums[j] + nums[k] == 0`."
+    },
+    {
+      title: "Coin Change",
+      description: "You are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money. Return the fewest number of coins that you need to make up that amount."
+    }
   ],
   hard: [
     {
@@ -28,6 +44,14 @@ export const codingChallenges = {
       title: "Trapping Rain Water",
       description: "Given `n` non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.",
     },
+    {
+      title: "Word Ladder",
+      description: "A transformation sequence from word `beginWord` to `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that every adjacent pair of words differs by a single letter."
+    },
+    {
+      title: "N-Queens",
+      description: "The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle."
+    }
   ],
 };
 
