@@ -12,14 +12,16 @@ import { CheckCircle2, XCircle } from "lucide-react";
 
 type UserAnswers = { [key: number]: string };
 
-const TEST_DURATION = 300; // 5 minutes for the test
+const TEST_DURATION_PER_QUESTION = 30; // 30 seconds per question
 
 export default function MockTestPage() {
   const [testState, setTestState] = React.useState<"not-started" | "in-progress" | "finished">("not-started");
   const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
   const [userAnswers, setUserAnswers] = React.useState<UserAnswers>({});
-  const [timeLeft, setTimeLeft] = React.useState(TEST_DURATION);
+  const [timeLeft, setTimeLeft] = React.useState(0);
   const [score, setScore] = React.useState(0);
+  const totalDuration = React.useMemo(() => mockTestQuestions.length * TEST_DURATION_PER_QUESTION, []);
+
 
   React.useEffect(() => {
     if (testState !== "in-progress") return;
@@ -34,13 +36,15 @@ export default function MockTestPage() {
     }, 1000);
 
     return () => clearInterval(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testState, timeLeft]);
 
   const startTest = () => {
     setTestState("in-progress");
-    setTimeLeft(TEST_DURATION);
+    setTimeLeft(totalDuration);
     setUserAnswers({});
     setCurrentQuestionIndex(0);
+    setScore(0);
   };
 
   const handleAnswerChange = (value: string) => {
@@ -73,7 +77,7 @@ export default function MockTestPage() {
             <CardDescription className="text-center">
               This is a timed test covering Math, English, and Logical Reasoning.
               <br/>
-              You will have {TEST_DURATION / 60} minutes to complete {mockTestQuestions.length} questions.
+              You will have {Math.floor(totalDuration / 60)} minutes to complete {mockTestQuestions.length} questions.
             </CardDescription>
           </CardHeader>
           <CardFooter>
@@ -103,14 +107,14 @@ export default function MockTestPage() {
                             return (
                                 <AccordionItem value={`item-${index}`} key={index}>
                                     <AccordionTrigger>
-                                        <div className="flex items-center gap-4">
-                                            {isCorrect ? <CheckCircle2 className="h-5 w-5 text-green-500"/> : <XCircle className="h-5 w-5 text-destructive"/>}
-                                            <span className="text-left">{index + 1}. {q.question}</span>
+                                        <div className="flex items-center gap-4 text-left">
+                                            {isCorrect ? <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0"/> : <XCircle className="h-5 w-5 text-destructive flex-shrink-0"/>}
+                                            <span>{index + 1}. {q.question}</span>
                                         </div>
                                     </AccordionTrigger>
-                                    <AccordionContent className="space-y-2">
+                                    <AccordionContent className="space-y-2 pl-11">
                                         <p>Your answer: <span className={isCorrect ? "font-semibold text-green-600" : "font-semibold text-destructive"}>{userAnswer || "No answer"}</span></p>
-                                        <p>Correct answer: <span className="font-semibold">{q.answer}</span></p>
+                                        {!isCorrect && <p>Correct answer: <span className="font-semibold">{q.answer}</span></p>}
                                         <p className="text-sm text-muted-foreground"><strong>Explanation:</strong> {q.explanation}</p>
                                     </AccordionContent>
                                 </AccordionItem>
@@ -132,19 +136,20 @@ export default function MockTestPage() {
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center mb-2">
             <CardTitle>Question {currentQuestionIndex + 1}/{mockTestQuestions.length}</CardTitle>
             <div className="font-mono text-lg font-semibold rounded-md bg-muted px-3 py-1">{formatTime(timeLeft)}</div>
           </div>
-          <Progress value={(currentQuestionIndex / mockTestQuestions.length) * 100} className="w-full" />
+          <CardDescription>Category: {currentQuestion.category}</CardDescription>
+          <Progress value={((currentQuestionIndex + 1) / mockTestQuestions.length) * 100} className="w-full mt-2" />
         </CardHeader>
         <CardContent className="space-y-6">
           <p className="text-lg font-medium">{currentQuestion.question}</p>
-          <RadioGroup value={userAnswers[currentQuestionIndex]} onValueChange={handleAnswerChange}>
+          <RadioGroup value={userAnswers[currentQuestionIndex]} onValueChange={handleAnswerChange} className="gap-4">
             {currentQuestion.options.map((option, index) => (
-              <div key={index} className="flex items-center space-x-2">
+              <div key={index} className="flex items-center space-x-3">
                 <RadioGroupItem value={option} id={`option-${index}`} />
-                <Label htmlFor={`option-${index}`}>{option}</Label>
+                <Label htmlFor={`option-${index}`} className="text-base font-normal">{option}</Label>
               </div>
             ))}
           </RadioGroup>

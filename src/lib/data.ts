@@ -365,13 +365,44 @@ export const interviewQuestions = {
 };
 
 export const mockTestQuestions = [
+  // Aptitude / Math
   {
-    category: "Math",
+    category: "Aptitude",
     question: "If a car travels at 60 km/h, how far will it travel in 2.5 hours?",
     options: ["120 km", "150 km", "180 km", "200 km"],
     answer: "150 km",
     explanation: "Distance = Speed × Time. So, 60 km/h × 2.5 h = 150 km.",
   },
+  {
+    category: "Aptitude",
+    question: "A train 100 meters long is running at the speed of 30 km/hr. Find the time taken by it to pass a man standing near the railway line.",
+    options: ["10 seconds", "12 seconds", "14 seconds", "16 seconds"],
+    answer: "12 seconds",
+    explanation: "Speed of train = 30 km/hr = 30 * (5/18) m/sec = 25/3 m/sec. Time taken to pass the man = 100 / (25/3) = (100 * 3) / 25 = 12 seconds.",
+  },
+  {
+    category: "Aptitude",
+    question: "What is 15% of 300?",
+    options: ["30", "45", "50", "60"],
+    answer: "45",
+    explanation: "15% of 300 is (15/100) * 300 = 45.",
+  },
+  {
+    category: "Aptitude",
+    question: "The sum of two numbers is 25 and their difference is 13. Find their product.",
+    options: ["104", "114", "315", "325"],
+    answer: "114",
+    explanation: "Let the numbers be x and y. x + y = 25 and x - y = 13. Solving these, we get x = 19, y = 6. Their product is 19 * 6 = 114.",
+  },
+  {
+    category: "Aptitude",
+    question: "A vendor bought toffees at 6 for a rupee. How many for a rupee must he sell to gain 20%?",
+    options: ["3", "4", "5", "Cannot be determined"],
+    answer: "5",
+    explanation: "Cost Price of 6 toffees = Re. 1. Selling Price of 6 toffees = 120% of Re. 1 = Re. 1.20. For Re. 1.20, toffees sold = 6. For Re. 1, toffees sold = (6/1.20) * 1 = 5.",
+  },
+
+  // English
   {
     category: "English",
     question: "Choose the synonym for 'ubiquitous'.",
@@ -380,6 +411,36 @@ export const mockTestQuestions = [
     explanation: "'Ubiquitous' means present, appearing, or found everywhere.",
   },
   {
+    category: "English",
+    question: "Identify the correct spelling.",
+    options: ["Acomodate", "Accommodate", "Acommodate", "Accomodate"],
+    answer: "Accommodate",
+    explanation: "The correct spelling is 'Accommodate', with double 'c' and double 'm'.",
+  },
+  {
+    category: "English",
+    question: "Choose the antonym for 'benevolent'.",
+    options: ["Kind", "Malevolent", "Generous", "Friendly"],
+    answer: "Malevolent",
+    explanation: "'Benevolent' means well-meaning and kindly. 'Malevolent' means having or showing a wish to do evil to others.",
+  },
+  {
+    category: "English",
+    question: "Complete the sentence: 'The student was _______ for his excellent performance.'",
+    options: ["praised", "prayed", "preyed", "priced"],
+    answer: "praised",
+    explanation: "'Praised' means to express warm approval or admiration of.",
+  },
+   {
+    category: "English",
+    question: "What is the meaning of the idiom 'to bite the bullet'?",
+    options: ["To eat something quickly", "To get into a fight", "To face a difficult situation with courage", "To avoid a responsibility"],
+    answer: "To face a difficult situation with courage",
+    explanation: "The idiom 'to bite the bullet' means to endure a painful or otherwise unpleasant situation that is seen as unavoidable.",
+  },
+
+  // Logical Reasoning
+  {
     category: "Logical Reasoning",
     question: "Which number should come next in the series: 2, 6, 12, 20, 30, ...?",
     options: ["36", "40", "42", "48"],
@@ -387,19 +448,33 @@ export const mockTestQuestions = [
     explanation: "The pattern is n(n+1). 1*2=2, 2*3=6, 3*4=12, 4*5=20, 5*6=30, 6*7=42.",
   },
   {
-    category: "Math",
-    question: "What is 15% of 300?",
-    options: ["30", "45", "50", "60"],
-    answer: "45",
-    explanation: "15% of 300 is (15/100) * 300 = 45.",
+    category: "Logical Reasoning",
+    question: "Dog is to Bark as Goat is to...?",
+    options: ["Bleat", "Howl", "Grunt", "Squeak"],
+    answer: "Bleat",
+    explanation: "The question asks for the sound made by the animal. A dog barks, and a goat bleats.",
   },
-    {
-    category: "English",
-    question: "Identify the correct spelling.",
-    options: ["Acomodate", "Accommodate", "Acommodate", "Accomodate"],
-    answer: "Accommodate",
-    explanation: "The correct spelling is 'Accommodate', with double 'c' and double 'm'.",
+   {
+    category: "Logical Reasoning",
+    question: "If 'CAT' is coded as 'DBU', how is 'DOG' coded?",
+    options: ["EPH", "FPI", "EPH", "FPH"],
+    answer: "EPH",
+    explanation: "Each letter is shifted one position forward in the alphabet. C->D, A->B, T->U. So, D->E, O->P, G->H.",
   },
+  {
+    category: "Logical Reasoning",
+    question: "A man walks 5 km toward the south and then turns to the right. After walking 3 km he turns to the left and walks 5 km. Now in which direction is he from the starting place?",
+    options: ["West", "South", "North-East", "South-West"],
+    answer: "South-West",
+    explanation: "The man first walks south. Turning right means he walks west. Then turning left means he walks south again. So his final position is to the south and west of his starting point.",
+  },
+  {
+    category: "Logical Reasoning",
+    question: "Statement: All pens are pencils. Some pencils are erasers. Conclusion: I. Some pens are erasers. II. No pen is an eraser.",
+    options: ["Only conclusion I follows", "Only conclusion II follows", "Either I or II follows", "Neither I nor II follows"],
+    answer: "Either I or II follows",
+    explanation: "This is a case of uncertainty. There is no direct connection between pens and erasers. One of the possibilities (Some pens are erasers or No pen is an eraser) must be true.",
+  }
 ];
 
 export const interviewTips = [
